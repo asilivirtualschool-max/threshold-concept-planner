@@ -89,6 +89,6 @@ p.innerHTML='<button class="back" onclick="back()">&larr; Back to results</butto
 +'<div class="sec">CURRICULUM ALIGNMENT</div>'
 +'<div class="grid">'+f("AERO",d.aero)+f("NCETM",d.ncetm)+f("Facts",d.facts)+f("Concepts",d.concepts)+'</div>'
 +'</div>';window.scrollTo(0,0);}
-window.back=function(){$('v2').style.display='none';$('v1').style.display='block';window.scrollTo(0,0);}
+window.back=function(){$('v2').style.display='none';$('v1').style.display='block';window.scrollTo(0,0);};
 ['fy','fs','fc'].forEach(i=>$(i).addEventListener('change',render));$('fq').addEventListener('input',render);
 render();</script></body></html>
