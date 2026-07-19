@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching at the Threshold — course</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,'Segoe UI',Arial,sans-serif;background:#F7F8FA;color:#1B1B1B;line-height:1.6}
+header{background:#1F3864;color:#fff;padding:26px 26px 22px}
+header h1{margin:0;font-size:26px;font-weight:600;letter-spacing:.2px}
+header p{margin:6px 0 0;font-size:14px;color:#B9C7E2}
+nav{background:#16294d;padding:0 26px;display:flex;gap:2px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+nav button{background:none;border:0;color:#B9C7E2;font-family:inherit;font-size:13.5px;padding:12px 14px;cursor:pointer;border-bottom:3px solid transparent}
+nav button:hover{color:#fff}
+nav button.on{color:#fff;border-bottom-color:#ED9B40}
+.wrap{max-width:940px;margin:0 auto;padding:26px 26px 70px}
+h2{font-size:22px;color:#1F3864;margin:26px 0 6px;font-weight:600}
+h3{font-size:17px;color:#C0398B;margin:22px 0 6px;font-weight:600}
+h4{font-size:15px;color:#2E8B8B;margin:16px 0 4px;font-weight:600}
+p{margin:0 0 11px;font-size:15px}
+.meta{font-size:13px;color:#6B7280;font-style:italic;margin-bottom:14px}
+ul,ol{margin:0 0 12px;padding-left:22px}li{font-size:15px;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13.5px}
+th{background:#1F3864;color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{border:1px solid #E1E5EC;padding:8px 10px;vertical-align:top}
+td:first-child{background:#F4F5F7;font-weight:600;width:16%}
+.box{border-radius:9px;padding:13px 16px;margin:14px 0}
+.pink{background:#FBEDF3}.amber{background:#FDF3E3}.green{background:#EDF5E6}.teal{background:#E6F1F1}.grey{background:#F1F2F5}
+.box .lab{font-size:11px;letter-spacing:.06em;font-weight:700;margin-bottom:5px;text-transform:uppercase}
+.pink .lab{color:#8A1F55}.amber .lab{color:#8A5510}.green .lab{color:#3F7A2E}.teal .lab{color:#1F6060}.grey .lab{color:#54596B}
+.box p:last-child{margin-bottom:0}
+.card{background:#fff;border:1px solid #E1E5EC;border-radius:11px;padding:18px 22px;margin-bottom:14px}
+section{display:none}section.on{display:block}
+.q{background:#fff;border:1px solid #E1E5EC;border-radius:9px;padding:14px 16px;margin-bottom:10px}
+.q p{font-weight:600;margin-bottom:8px}
+.opt{display:block;padding:7px 10px;border:1px solid #E1E5EC;border-radius:7px;margin-bottom:6px;cursor:pointer;font-size:14px}
+.opt:hover{border-color:#1F3864}
+.opt.sel{border-color:#1F3864;background:#EEF3FB}
+.opt.right{border-color:#3F7A2E;background:#EDF5E6}
+.opt.wrong{border-color:#B03030;background:#FBE9E9}
+.fb{font-size:13.5px;margin-top:7px;padding:8px 10px;border-radius:7px;background:#F4F5F7;display:none}
+button.act{background:#1F3864;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-family:inherit;font-size:14px;cursor:pointer}
+button.act:hover{background:#2b4a80}
+button.act:disabled{background:#B4B8C2;cursor:not-allowed}
+input[type=text]{width:100%;max-width:420px;padding:9px 11px;font-size:15px;font-family:inherit;border:1px solid #CFD4DE;border-radius:7px}
+.score{font-size:16px;font-weight:600;margin:14px 0}
+#cert{display:none;background:#fff;border:2px solid #A8641A;border-radius:6px;padding:38px 44px;margin-top:20px;text-align:center}
+#cert .top{font-size:13px;letter-spacing:.18em;color:#A8641A;font-weight:700}
+#cert hr{border:0;border-top:1px solid #A8641A;margin:12px 0 26px}
+#cert .t{font-family:Cambria,Georgia,serif;font-size:34px;color:#1F3864;font-weight:700;margin:0}
+#cert .s{font-size:16px;color:#C0398B;font-style:italic;margin:4px 0 26px}
+#cert .nm{font-size:26px;font-family:Cambria,Georgia,serif;border-bottom:1px solid #9A9A9A;display:inline-block;padding:0 40px 4px;margin-bottom:6px}
+#cert .cap{font-size:11px;color:#6B7280;font-style:italic;margin-bottom:22px}
+#cert .body{font-size:14px;max-width:560px;margin:0 auto 24px}
+#cert .foot{font-size:11.5px;color:#6B7280;margin-top:22px}
+#cert .id{font-family:'Courier New',monospace;font-size:11px;color:#54596B;margin-top:8px}
+@media print{nav,header,.noprint{display:none!important}body{background:#fff}.wrap{padding:0}#cert{border-color:#A8641A}}
+</style></head><body>
+<header><h1>Teaching at the Threshold</h1><p>Troublesome knowledge, liminality and skill levels · 4 modules · 6 hours · certificated</p></header>
+<nav id="nav"></nav>
+<div class="wrap" id="wrap"></div>
+<script>
+const M=[
+{id:"intro",t:"Start here",h:`
+<h2>Before you start</h2>
+<p>This course is not about a new initiative. It is about a question that sits underneath all planning and is rarely asked out loud: <strong>which idea in this unit is genuinely hard, and how would I know if a student had crossed it?</strong></p>
+<p>You will finish with one unit of your own planned through that lens, and the ability to tell the difference between a student who is stuck and a student who is mid-crossing — the single most useful diagnostic judgement in this field.</p>
+<h3>Who it is for</h3>
+<ul><li>Classroom teachers in any subject, primary or secondary</li><li>Curriculum leads auditing schemes of work</li><li>Coaches running departmental professional learning</li></ul>
+<div class="box amber"><div class="lab">Bring with you</div><p>One unit you will teach next term. You will work on it in every module.</p></div>
+<h3>Structure</h3>
+<table><tr><th>Module</th><th>Title</th><th>Focus</th><th>Time</th></tr>
+<tr><td>1</td><td>What makes knowledge troublesome</td><td>Thresholds, the five tests, Perkins' five types</td><td>90 min</td></tr>
+<tr><td>2</td><td>Liminality — the space between</td><td>Stuck vs mid-crossing; the emotional dimension</td><td>90 min</td></tr>
+<tr><td>3</td><td>Skill levels and progression</td><td>Threshold skills, sub-skill chains, proficiency</td><td>90 min</td></tr>
+<tr><td>4</td><td>Teaching across the threshold</td><td>Elicit, bridge, confront, resolve, reinforce</td><td>90 min</td></tr></table>
+<p>Modules 1 and 2 must be done in order; 3 and 4 can be swapped.</p>
+<div class="box teal"><div class="lab">Companion tool</div><p>The <a href="./">Threshold Concept Planner</a> holds 62 worked units. Use it alongside Module 4.</p></div>`},
+
+{id:"m1",t:"1 · Troublesome",h:`
+<h2>Module 1 — What makes knowledge troublesome</h2>
+<p class="meta">90 minutes · Outcome: you can identify a threshold concept in your subject and defend the choice.</p>
+<h3>1.1 The problem with planning by coverage</h3>
+<p>Most planning starts from the topic and the activity. Everything gets taught, in order, and students complete tasks successfully. The trouble is that a student can complete every task correctly and still hold the misconception the unit was meant to overturn.</p>
+<p>A threshold concept is different from ordinary content. It is the idea that, once grasped, changes how a student sees the whole subject. Meyer and Land introduced the term in 2003 to describe these portals — you cannot progress without passing through, and once through, you cannot go back.</p>
+<h3>1.2 The five tests</h3>
+<p>Not everything hard is a threshold. Apply all five:</p>
+<div class="box pink"><div class="lab">Transformative</div><p>It changes how the learner sees the subject, not just what they know. <strong>The decisive test</strong> — if it is not transformative, it is merely difficult content.</p></div>
+<div class="box pink"><div class="lab">Irreversible</div><p>Once understood, hard to un-know. This is why experts struggle to remember not knowing it.</p></div>
+<div class="box pink"><div class="lab">Integrative</div><p>It ties together things that previously seemed unrelated.</p></div>
+<div class="box pink"><div class="lab">Troublesome</div><p>Counter-intuitive, or in conflict with something the learner already believes and which has worked for them.</p></div>
+<div class="box pink"><div class="lab">Discursive</div><p>Crossing it changes how the learner <em>talks</em> about the subject. This is why every threshold carries a language demand.</p></div>
+<h3>1.3 Perkins' five types of troublesome knowledge</h3>
+<p>Perkins categorised <em>why</em> knowledge is troublesome. Each type has a different fix — naming the type tells you what to do.</p>
+<table><tr><th>Type</th><th>What it looks like</th><th>Example</th><th>The fix</th></tr>
+<tr><td>Ritual</td><td>Performed fluently, means nothing</td><td>Executes long multiplication perfectly, cannot explain a step</td><td>Rebuild from a model that carries meaning, then re-compress</td></tr>
+<tr><td>Tacit</td><td>The expert move was never made visible</td><td>Selecting evidence for a literary claim</td><td>Think aloud, model the invisible decision, then fade</td></tr>
+<tr><td>Inert</td><td>Known, never used unprompted</td><td>Defines persuasive language, reads news as neutral</td><td>Practise in varied, unsignalled contexts</td></tr>
+<tr><td>Conceptually difficult</td><td>Rests on a genuinely hard idea</td><td>Conservation of matter; density as a ratio</td><td>Concept work alongside — drilling will not fix it</td></tr>
+<tr><td>Alien</td><td>A foreign way of seeing</td><td>Negative quantity; light entering the eye</td><td>Bridge from an intuition they already hold</td></tr></table>
+<h3>1.4 Activity — audit your unit</h3>
+<ol><li>List everything your unit covers. Cross out anything merely factual or procedural.</li>
+<li>From what remains, choose the ONE idea that would change how a student sees the subject.</li>
+<li>Test it against all five criteria. One sentence each.</li>
+<li>If it fails 'transformative', choose again. Most first attempts do.</li>
+<li>Name WHY it is troublesome using Perkins' five types.</li></ol>
+<div class="box grey"><div class="lab">Facilitator note</div><p>The commonest error is choosing something hard but not transformative — 'long division', 'the water cycle'. Push for the underlying idea: place-value decomposition, conservation of matter. Expect the first two attempts to fail. That struggle is the learning.</p></div>`},
+
+{id:"m2",t:"2 · Liminality",h:`
+<h2>Module 2 — Liminality: the space between</h2>
+<p class="meta">90 minutes · Outcome: you can distinguish a student who is stuck from one who is mid-crossing, and respond differently to each.</p>
+<h3>2.1 What liminality is</h3>
+<p>From the Latin <em>limen</em>, a threshold or doorframe. It names the space a learner occupies once they have left their old understanding behind but have not yet arrived at the new one. <strong>It is not a failure state.</strong> It is what crossing feels like from the inside.</p>
+<p>Meyer and Land describe learners here as oscillating between old and new understandings, showing both attempts at understanding and troubled misunderstanding — often in the same lesson.</p>
+<h3>2.2 The three phases</h3>
+<div class="box teal"><div class="lab">Pre-liminal</div><p>The learner has not yet met the idea as problematic. Their existing understanding still works. Teaching here is about creating the need.</p></div>
+<div class="box teal"><div class="lab">Liminal</div><p>The old understanding is disturbed, the new one not secure. Expect oscillation, frustration, mimicry, sometimes real distress.</p></div>
+<div class="box teal"><div class="lab">Post-liminal</div><p>The idea is held and used. They talk differently about the subject — and now find it hard to remember not understanding it.</p></div>
+<h3>2.3 Mimicry — the trap</h3>
+<p>A learner in the liminal space often produces language that <em>sounds</em> like understanding, using the right vocabulary in roughly the right places. Meyer and Land call this mimicry, and it is why task completion is such a poor measure of crossing.</p>
+<p>The test is not whether the words appear. It is whether the learner can apply the idea in a case they were not taught, and explain why.</p>
+<h3>2.4 The emotional dimension</h3>
+<p>Crossing can be uncomfortable — the learner gives up something that worked. In some subjects it touches identity: the student who was 'good at maths' because they were fast now finds fluency is not enough.</p>
+<div class="box amber"><div class="lab">Teaching consequence</div><p>Naming the difficulty out loud helps. Telling a class this idea is genuinely hard, that confusion is expected, and that it will resolve, is not lowering expectations. It is accurate — and it reduces the chance a student concludes they are simply not clever.</p></div>
+<h3>2.5 Stuck or liminal? The judgement that matters</h3>
+<table><tr><th></th><th>Stuck</th><th>Liminal</th><th>What to do</th></tr>
+<tr><td>Pattern</td><td>Consistently wrong, the same way</td><td>Right one day, wrong the next</td><td>Stuck: diagnose. Liminal: hold.</td></tr>
+<tr><td>Language</td><td>Uses old language confidently</td><td>Reaches for new language, imprecisely</td><td>Liminal is a good sign</td></tr>
+<tr><td>Emotion</td><td>Often untroubled — thinks they are right</td><td>Frustrated; 'it used to make sense'</td><td>Name it: this is expected</td></tr>
+<tr><td>Response</td><td>Re-teach at the broken sub-skill</td><td>Time, repeated encounters, keep scaffolds</td><td>Do NOT intervene harder</td></tr></table>
+<div class="box pink"><div class="lab">The counter-intuitive point</div><p>The instinct with an oscillating, frustrated student is to intervene harder — more practice, a lower group, an intervention slot. That is precisely wrong. Oscillation is the signature of crossing. Intervening harder can convert a normal liminal wobble into a belief that they cannot do the subject.</p></div>`},
+
+{id:"m3",t:"3 · Skill levels",h:`
+<h2>Module 3 — Skill levels and progression</h2>
+<p class="meta">90 minutes · Outcome: you can name the skill a threshold demands, chain its prerequisites, and locate where a learner actually broke down.</p>
+<h3>3.1 Concepts and skills fail differently</h3>
+<p>A concept is troublesome because it is counter-intuitive. A skill is troublesome for different reasons — most often because it can be performed correctly with no understanding at all, or because the expert move behind it was never made visible.</p>
+<p>Every threshold concept demands a skill. You cannot cross the place-value threshold without composing and decomposing numbers flexibly. Naming that skill is what makes the concept teachable.</p>
+<h3>3.2 Two kinds of skill, kept apart</h3>
+<div class="box amber"><div class="lab">Discipline-specific procedural skill</div><p>The concrete moves: partition a whole into equal parts; construct a fair test; cite textual evidence. This is what you teach.</p></div>
+<div class="box amber"><div class="lab">Transferable capability</div><p>What it develops underneath: proportional reasoning, modelling, argumentation. Anchor it to a published framework — ACER's five skills, or the IB ATL clusters — so it is more than a phrase.</p></div>
+<h3>3.3 The sub-skill chain — diagnosing backwards</h3>
+<p>Most skill failure is not failure of the target skill. It is a missing link further back. For comparing decimals: whole-number place value → tenths → hundredths → equivalence → comparison. A pupil failing the last step has usually broken at the second.</p>
+<p>Run the chain backwards, ask the pupil to do each link, find the first that fails. Then teach <em>there</em>.</p>
+<div class="box pink"><div class="lab">Why this matters</div><p>Practice at the top of a broken chain compounds confusion. It is the commonest waste of intervention time.</p></div>
+<h3>3.4 Proficiency levels</h3>
+<table><tr><th>Level</th><th>What it looks like</th><th>Band</th><th>Your response</th></tr>
+<tr><td>Novice</td><td>Can do it with the model in front of them</td><td>K–2</td><td>Keep the model visible</td></tr>
+<tr><td>Learner</td><td>With prompting, or in the taught context</td><td>3–5</td><td>Fade the prompt; change context</td></tr>
+<tr><td>Practitioner</td><td>Independently, in familiar contexts</td><td>6–8</td><td>Vary context; add complexity</td></tr>
+<tr><td>Expert</td><td>In unfamiliar contexts, unprompted</td><td>9–12</td><td>Ask them to critique another's use</td></tr></table>
+<p>Read the level as the <em>target</em> for that year, not a judgement of the child.</p>
+<h3>3.5 Mastery is not task completion</h3>
+<div class="box green"><div class="lab">The test for any success criterion</div><p>Could a student complete this successfully while still holding the misconception? If yes, it measures the task, not the threshold.</p></div>`},
+
+{id:"m4",t:"4 · Teaching",h:`
+<h2>Module 4 — Teaching across the threshold</h2>
+<p class="meta">90 minutes · Outcome: you can sequence a lesson that moves a class through a misconception, and say what evidence you will accept.</p>
+<h3>4.1 The sequence</h3>
+<p>Overcoming a misconception is a different instructional problem from teaching a new idea. Five steps — and the order matters more than the activities.</p>
+<table><tr><th>Step</th><th>Move</th><th>What you do</th><th>Why here</th></tr>
+<tr><td>1</td><td>Elicit</td><td>Surface the belief — hinge question, concept cartoon, silent vote</td><td>You cannot change an idea the student has not voiced</td></tr>
+<tr><td>2</td><td>Bridge</td><td>Anchor on a case where their intuition is ALREADY right</td><td>The step most often skipped</td></tr>
+<tr><td>3</td><td>Confront</td><td>Show the contradiction</td><td>Only now does the anomaly land</td></tr>
+<tr><td>4</td><td>Resolve</td><td>Teach the model, apply to structured examples</td><td>Conflict alone does not build the new idea</td></tr>
+<tr><td>5</td><td>Reinforce</td><td>Confusable cases; revisit later</td><td>One lesson does not retire a years-old idea</td></tr></table>
+<div class="box green"><div class="lab">Bridge before you confront</div><p>Confront first and students explain the anomaly away, distrust the demonstration, or lose confidence. Anchor first where they are already right — money for decimals ($0.45 vs $0.50), sharing a pizza for fractions, a team for ecosystems — then move to the hard case.</p></div>
+<h3>4.2 Diagnostic question formats</h3>
+<ul><li><strong>Simple multiple choice</strong> — fast whole-class check</li>
+<li><strong>Two-tier</strong> — answer plus reason; the second tier exposes the misconception</li>
+<li><strong>Confidence grid</strong> — right/wrong plus how sure; separates a secure misconception from a guess</li>
+<li><strong>Talking heads / concept cartoon</strong> — the wrong idea belongs to a character, so it is safe to defend</li>
+<li><strong>Explanation story</strong> — choose the correct wording at several points; targets language directly</li></ul>
+<h3>4.3 Signs of crossing</h3>
+<p>Decide in advance what you will accept. Not 'completed the task' but the specific behaviour: compares decimals by place value rather than digit count; predicts mass is unchanged <em>before</em> measuring; selects their own evidence and explains how it supports the claim.</p>
+<p>Re-check six to eight weeks later. A threshold genuinely crossed holds. A drop means it was performance, not understanding.</p>`},
+
+{id:"assess",t:"Assessment",h:`
+<h2>Assessment and certificate</h2>
+<p>Ten questions drawn from all four modules. You need <strong>8 or more</strong> to pass. You can retake it as often as you like.</p>
+<p class="meta">This online check covers the knowledge element. Full certification also requires the three-part portfolio in the handbook — a completed planner row, a liminality case analysis, and a reflective statement.</p>
+<div id="quiz"></div>
+<div class="noprint"><button class="act" id="mark">Mark my answers</button> <span class="score" id="score"></span></div>
+<div id="pass" style="display:none" class="noprint">
+<h3>Issue your certificate</h3>
+<p>Enter your name exactly as it should appear.</p>
+<p><input type="text" id="nm" placeholder="Your full name" autocomplete="name"></p>
+<p><button class="act" id="issue">Generate certificate</button></p></div>
+<div id="cert">
+<div class="top">CERTIFICATE OF COMPLETION</div><hr>
+<p class="t">Teaching at the Threshold</p>
+<p class="s">Troublesome knowledge, liminality and skill levels</p>
+<div style="font-size:14px;color:#6B7280;margin-bottom:14px">This is to certify that</div>
+<div class="nm" id="cn">&nbsp;</div><div class="cap">participant name</div>
+<div class="body">has completed the four-module course and passed the assessment, demonstrating the ability to identify a threshold concept, distinguish a learner in the liminal space from one who is stuck, and plan the crossing.</div>
+<div style="font-size:14px" id="cd"></div>
+<div class="foot">6 hours of professional learning · troublesome knowledge · liminality · skill levels · teaching across the threshold<br>
+<span style="font-size:11px;font-style:italic">Grounded in Meyer &amp; Land, Perkins, Cummins, Erickson, ACER and Best Evidence Science Teaching</span></div>
+<div class="id" id="cid"></div>
+<div class="noprint" style="margin-top:20px"><button class="act" onclick="window.print()">Print or save as PDF</button></div>
+</div>`}
+];
+
+const Q=[
+["Which test most reliably separates a threshold concept from merely difficult content?",
+ ["Troublesome","Transformative","Integrative","Irreversible"],1,
+ "Transformative is decisive. Plenty of content is hard without changing how a student sees the subject."],
+["A pupil executes a procedure flawlessly but cannot explain any step. Which type is this?",
+ ["Tacit","Inert","Ritual","Alien"],2,
+ "Ritual knowledge — performed fluently, means nothing. Rebuild from a model that carries meaning."],
+["Why does the discursive criterion matter for planning?",
+ ["It makes the concept easier","It means every threshold carries a language demand","It shows the concept is irreversible","It tells you the year group"],1,
+ "Crossing changes how learners talk about the subject — so language must be planned, not assumed."],
+["A student is right one day and wrong the next, and says it 'used to make sense'. They are most likely:",
+ ["Stuck — re-teach immediately","Pre-liminal","In the liminal space","Not paying attention"],2,
+ "Oscillation plus frustration is the documented signature of being mid-crossing."],
+["What is the correct response to a student who is genuinely liminal?",
+ ["More practice of the same kind","Move them to a lower group","Time, repeated encounters, scaffolds kept available","Re-teach the whole unit"],2,
+ "Intervening harder can turn a normal wobble into a belief that they cannot do the subject."],
+["Why does mimicry make task completion unreliable as evidence?",
+ ["Students copy each other","Learners can use the right vocabulary without the understanding behind it","It takes too long to mark","It only affects younger students"],1,
+ "The words appear before the understanding does. Test application in an untaught case instead."],
+["A pupil fails a skill you have taught well. What is the most likely cause?",
+ ["They were absent","A prerequisite sub-skill further back is missing","They need more homework","The skill is too advanced"],1,
+ "Run the chain backwards and find the first link that fails. Teach there, not at the target."],
+["Which is a proper mastery criterion?",
+ ["Students will understand equivalent fractions","Students complete the fractions worksheet","Regroups without prompting when it helps","Students try hard with fractions"],2,
+ "Observable, and a student holding the misconception could not satisfy it."],
+["In the five-step sequence, why does bridging come before confronting?",
+ ["It saves lesson time","It gives students a correct foothold, so the anomaly lands instead of being explained away","It is easier to plan","Confrontation is optional"],1,
+ "Confront first and students dismiss the evidence or lose confidence."],
+["What does a confidence grid reveal that simple multiple choice does not?",
+ ["How fast students answer","Whether a wrong answer is a secure misconception or a guess","Which student is strongest","The reading age of the question"],1,
+ "A confident wrong answer needs different teaching from an unsure one."]
+];
+
+const $=id=>document.getElementById(id);
+let cur=0;
+$('nav').innerHTML=M.map((m,i)=>`<button data-i="${i}">${m.t}</button>`).join("");
+$('wrap').innerHTML=M.map(m=>`<section id="s-${m.id}">${m.h}</section>`).join("");
+function go(i){cur=i;
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',j===i));
+ window.scrollTo(0,0);
+ if(M[i].id==='assess'&&!$('quiz').innerHTML)buildQuiz();}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+
+const ans={};
+function buildQuiz(){
+ $('quiz').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>`+
+  q[1].map((o,j)=>`<span class="opt" data-q="${i}" data-o="${j}">${o}</span>`).join("")+
+  `<div class="fb" id="fb-${i}"></div></div>`).join("");
+ document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+  const qi=+o.dataset.q;
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(x=>x.classList.remove('sel'));
+  o.classList.add('sel');ans[qi]=+o.dataset.o;}));
+}
+$('mark').addEventListener('click',()=>{
+ let n=0;
+ Q.forEach((q,i)=>{
+  const sel=ans[i];
+  document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(x=>{
+   x.classList.remove('right','wrong');
+   const j=+x.dataset.o;
+   if(j===q[2])x.classList.add('right');
+   else if(sel===j)x.classList.add('wrong');});
+  const fb=$('fb-'+i);fb.style.display='block';
+  fb.textContent=(sel===q[2]?'Correct. ':'Not quite. ')+q[3];
+  if(sel===q[2])n++;});
+ $('score').textContent=n+' out of '+Q.length;
+ $('pass').style.display=n>=8?'block':'none';
+ if(n<8)$('score').textContent+=' — you need 8 to pass. Review the feedback and try again.';
+ $('cert').style.display='none';
+});
+$('issue').addEventListener('click',()=>{
+ const v=$('nm').value.trim();
+ if(!v){$('nm').focus();return;}
+ $('cn').textContent=v;
+ const d=new Date();
+ $('cd').textContent='Issued '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ let h=0;const seed=v+d.toDateString();
+ for(let i=0;i<seed.length;i++){h=((h<<5)-h+seed.charCodeAt(i))|0;}
+ $('cid').textContent='Certificate no. TAT-'+d.getFullYear()+'-'+Math.abs(h).toString(36).toUpperCase().slice(0,6);
+ $('cert').style.display='block';
+ $('cert').scrollIntoView({behavior:'smooth'});
+});
+go(0);
+</script></body></html>
