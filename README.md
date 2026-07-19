@@ -5,29 +5,40 @@ Choose a grade, subject or topic, pick a threshold concept, and get the full tea
 the misconception behind it, a diagnostic question, the skill it demands, the activity that
 builds it, the language demands, and what crossing it looks like.
 
-**Live site:** https://YOUR-USERNAME.github.io/threshold-planner/
+**Live site:** https://asilivirtualschool-max.github.io/threshold-concept-planner/
+
+**Course:** https://asilivirtualschool-max.github.io/threshold-concept-planner/course.html
 
 ## What it is
 
-Built on H. Lynn Erickson's Structure of Knowledge, Meyer and Land's threshold concepts,
-Cummins' CALP, and Perkins' types of troublesome knowledge. Each unit row carries:
+Built on H. Lynn Erickson's Structure of Knowledge, Meyer and Land's threshold concepts and
+liminality, Cummins' CALP, and Perkins' types of troublesome knowledge. Each unit row carries:
 
 - the threshold concept and the misconception it must overturn
-- a pre-assessment check and a diagnostic item
+- a pre-assessment check and a diagnostic item, several corroborated by real response data
 - the threshold skill, its prerequisite sub-skill chain, and common procedural errors
 - an activity sequenced concrete to representational to abstract
 - academic language demands (vocabulary, functions, frames, genre)
-- signs of crossing, scaffolds, performance task and evaluative criteria
+- **signs of liminality** — what a student mid-crossing looks like, as distinct from stuck
+- **signs of crossing** — the observable behaviour showing they have arrived
+- conceptual and language scaffolds, performance task and evaluative criteria
+- **near and far transfer** — same subject in a new context, and beyond the subject
 - curriculum alignment (AERO, Australian Curriculum, NZC, Newfoundland and Labrador, NCETM, ACER, IB ATL)
+
+## The course
+
+`course.html` is a four-module professional learning course — troublesome knowledge,
+liminality, skill levels, and teaching across the threshold — with a ten-question
+assessment and a certificate issued on passing. No account needed.
 
 ## Running it
 
 No build step, no dependencies, no network calls. Open `index.html` in any browser,
-or serve the folder. It works offline.
+or serve the folder. Both pages work offline.
 
 ## Editing the content
 
-The source of truth is two Excel workbooks, not this file. Edit those, then regenerate
+The source of truth is two Excel workbooks, not these files. Edit those, then regenerate
 `index.html`. See `ATTRIBUTION.md` before republishing.
 
 ## Status
